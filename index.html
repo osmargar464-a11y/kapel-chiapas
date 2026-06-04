@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapel Chiapas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVEGACIÓN FIJA -->
+  <nav id="navbar">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Quiénes Somos</a></li>
+      <li><a href="#problematica">Problemática</a></li>
+      <li><a href="#solucion">Solución</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#matematicas">Método Vogel</a></li>
+      <li><a href="#marketing">Marketing</a></li>
+      <li><a href="#consumo">Consumo Responsable</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <img src="logo-kapel.png" alt="Logo Kapel Chiapas" class="header-logo">
+    <h1>KAPEL CHIAPAS</h1>
+    <p>"Cada taza apoya a una familia cafetalera"</p>
+  </header>
+
+  <!-- INICIO -->
+  <section id="inicio" class="fade-in">
+    <h2>Bienvenidos a Kapel Chiapas</h2>
+    <p>
+      Kapel Chiapas es un proyecto enfocado en fortalecer la comercialización
+      del café chiapaneco mediante herramientas digitales, análisis de datos
+      y estrategias de marketing.
+    </p>
+    <p>
+      Nuestro objetivo es apoyar a pequeños productores cafetaleros,
+      disminuyendo la dependencia de intermediarios y promoviendo el comercio justo.
+    </p>
+  </section>
+
+  <!-- QUIENES SOMOS -->
+  <section id="nosotros" class="fade-in">
+    <h2>¿Quiénes Somos?</h2>
+    <p>
+      Somos un equipo enfocado en desarrollar soluciones tecnológicas
+      orientadas al sector cafetalero de Chiapas.
+    </p>
+    <p>
+      Buscamos integrar herramientas digitales y estrategias de marketing
+      para aumentar la visibilidad del café chiapaneco dentro de mercados
+      más competitivos y digitales.
+    </p>
+  </section>
+
+  <!-- PROBLEMÁTICA -->
+  <section id="problematica" class="fade-in">
+    <h2>Problemática</h2>
+    <p>
+      Los pequeños productores de café en Chiapas enfrentan dificultades
+      para comercializar sus productos debido a la dependencia de intermediarios,
+      la variación de precios y la falta de presencia digital.
+    </p>
+    <p>
+      Estas problemáticas reducen las ganancias de los productores y limitan
+      su crecimiento económico dentro de un mercado altamente competitivo.
+    </p>
+  </section>
+
+  <!-- SOLUCIÓN -->
+  <section id="solucion" class="fade-in">
+    <h2>Nuestra Solución</h2>
+    <p>
+      Mediante estrategias de marketing digital, análisis predictivo
+      y herramientas tecnológicas, buscamos fortalecer el posicionamiento
+      del café chiapaneco.
+    </p>
+    <ul>
+      <li>Difusión en redes sociales</li>
+      <li>Venta directa</li>
+      <li>Uso de dashboards interactivos</li>
+      <li>Identidad de marca</li>
+      <li>Comercio justo</li>
+    </ul>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="fade-in">
+    <h2>Dashboard Interactivo</h2>
+    <p>
+      El dashboard interactivo permite visualizar información relacionada
+      con producción, distribución, precios y logística del café.
+    </p>
+    <p>
+      Gracias a esta herramienta es posible interpretar datos de forma
+      más clara y facilitar la toma de decisiones.
+    </p>
+    <div class="dashboard-iframe-wrapper">
+      <iframe src="dashboard.html" title="Dashboard ejecutivo Kapel Chiapas"></iframe>
+    </div>
+    <section class="vogel-section fade-in" id="matematicas">
+
+      <h2>Método de Vogel y Transporte Óptimo</h2>
+    
+      <div class="vogel-intro">
+        <p>
+          Para optimizar la distribución del café chiapaneco se aplicó el Método de Aproximación de Vogel,
+          una técnica matemática utilizada para minimizar costos de transporte.
+        </p>
+    
+        <p>
+          En este proyecto los costos representan tiempos de traslado entre regiones productoras
+          y estados consumidores.
+        </p>
+      </div>
+    
+      <!-- TABLA DE TRANSPORTE -->
+    
+      <div class="paso">
+    
+        <div class="paso-header">
+          <div class="paso-num">1</div>
+          <div class="paso-titulo">Tabla de Transporte</div>
+        </div>
+    
+        <div class="tabla-wrap">
+    
+          <table class="tabla-vogel">
+    
+            <thead>
+              <tr>
+                <th>Origen</th>
+                <th>CDMX</th>
+                <th>Jalisco</th>
+                <th>Nuevo León</th>
+                <th>Puebla</th>
+                <th>Oferta</th>
+              </tr>
+            </thead>
+    
+            <tbody>
+    
+              <tr>
+                <td class="region-label">Soconusco</td>
+                <td class="calor-medio">16 h</td>
+                <td class="calor-medio">20 h</td>
+                <td class="calor-alto">28 h</td>
+                <td class="calor-bajo">14 h</td>
+                <td class="oferta-col">75,030</td>
+              </tr>
+    
+              <tr>
+                <td class="region-label">Sierra Mariscal</td>
+                <td class="calor-medio">15 h</td>
+                <td class="calor-medio">21 h</td>
+                <td class="calor-alto">29 h</td>
+                <td class="calor-bajo">13 h</td>
+                <td class="oferta-col">92,537</td>
+              </tr>
+    
+              <tr>
+                <td class="region-label">Altos Tsotsil-Tseltal</td>
+                <td class="calor-bajo">13 h</td>
+                <td class="calor-medio">19 h</td>
+                <td class="calor-alto">27 h</td>
+                <td class="calor-bajo">11 h</td>
+                <td class="oferta-col">52,521</td>
+              </tr>
+    
+              <tr>
+                <td class="region-label">Tapachula</td>
+                <td class="calor-medio">17 h</td>
+                <td class="calor-medio">22 h</td>
+                <td class="calor-alto">30 h</td>
+                <td class="calor-medio">15 h</td>
+                <td class="oferta-col">30,012</td>
+              </tr>
+    
+              <tr>
+                <td class="demanda-row">Demanda</td>
+                <td class="demanda-row">70,000</td>
+                <td class="demanda-row">60,000</td>
+                <td class="demanda-row">55,000</td>
+                <td class="demanda-row">65,100</td>
+                <td class="total-cell">250,100</td>
+              </tr>
+    
+            </tbody>
+    
+          </table>
+    
+        </div>
+      </div>
+    
+      <!-- RESULTADO -->
+    
+      <div class="resultado-box">
+    
+        <h3>Costo total optimizado</h3>
+    
+        <div class="costo-total">
+          4,631,252
+        </div>
+    
+        <div class="costo-unidad">
+          toneladas · hora
+        </div>
+    
+      </div>
+    
+    </section>
+  </section>
+
+  <!-- MARKETING -->
+  <section id="marketing" class="fade-in">
+    <h2>Marketing Digital</h2>
+    <p>
+      Las estrategias digitales permiten aumentar la visibilidad del café
+      chiapaneco y conectar directamente a los productores con consumidores.
+    </p>
+    <p>
+      Se utilizan redes sociales, identidad visual y contenido digital
+      para fortalecer el reconocimiento de la marca.
+    </p>
+  </section>
+
+  <!-- NEUROMARKETING -->
+  <section class="fade-in">
+    <h2>Neuromarketing</h2>
+    <p>
+      El neuromarketing estudia cómo reaccionan las emociones y el cerebro
+      ante ciertos estímulos relacionados con productos y publicidad.
+    </p>
+    <p>
+      El aroma del café, los colores y la identidad visual generan
+      experiencias emocionales que fortalecen la conexión con los consumidores.
+    </p>
+  </section>
+
+  <!-- CONSUMO RESPONSABLE -->
+  <section id="consumo" class="fade-in">
+    <h2>Consumo Responsable</h2>
+    <div class="consumo-grid">
+      <div class="consumo-card ventajas">
+        <h3>Ventajas</h3>
+        <ul>
+          <li>Mejora la concentración</li>
+          <li>Aumenta el estado de alerta</li>
+          <li>Contiene antioxidantes</li>
+          <li>Favorece el rendimiento físico</li>
+        </ul>
+      </div>
+      <div class="consumo-card desventajas">
+        <h3>Desventajas</h3>
+        <ul>
+          <li>Insomnio</li>
+          <li>Nerviosismo</li>
+          <li>Deshidratación</li>
+          <li>Irritación estomacal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="fade-in">
+    <h2>Instagram Oficial</h2>
+    <p>
+      Síguenos en nuestras redes sociales para conocer más sobre
+      Kapel Chiapas y el café chiapaneco.
+    </p>
+    <a href="https://www.instagram.com/kapelchiapas?igsh=amg0MGF3M29jd2l6" target="_blank">
+      Ir a Instagram
+    </a>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="fade-in">
+    <h2>Contacto</h2>
+    <form>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" placeholder="Tu nombre completo">
+
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
+
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>Kapel Chiapas © 2026</p>
+    <p>Proyecto prototípico sobre comercialización digital del café chiapaneco.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // --- Nav fija: se oscurece al hacer scroll ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // --- Animaciones al hacer scroll (fade-in) ---
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // --- Scroll suave para links del nav ---
+    document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          const offset = 70;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // --- Link activo en el nav según sección visible ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.style.color = '';
+        link.style.background = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.color = 'var(--blanco-puro)';
+          link.style.background = 'rgba(212, 168, 130, 0.25)';
+        }
+      });
+    });
+
+    // --- Formulario: mensaje de confirmación ---
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = document.querySelector('form button[type="submit"]');
+      btn.textContent = '✓ Mensaje enviado';
+      btn.style.background = 'linear-gradient(135deg, var(--verde-medio), var(--verde-oscuro))';
+      btn.style.border = 'none';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensaje';
+        btn.style.background = '';
+        btn.disabled = false;
+        document.querySelector('form').reset();
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>

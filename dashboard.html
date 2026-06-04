@@ -1,0 +1,568 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .dash { padding: 0 0 2rem; }
+
+  .header { padding: 1.5rem 1.25rem 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.25rem; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .header h1 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+  .header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+  .badge { font-size: 11px; padding: 4px 10px; border-radius: var(--border-radius-md); background: var(--color-background-success); color: var(--color-text-success); font-weight: 500; }
+
+  .section { padding: 0 1.25rem; margin-bottom: 1.5rem; }
+  .section-title { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .kpi-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .kpi-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+  .kpi-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; }
+  .kpi-up { color: var(--color-text-success); }
+  .kpi-warn { color: var(--color-text-warning); }
+  .kpi-info { color: var(--color-text-info); }
+
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; }
+  .chart-card.full { grid-column: 1 / -1; }
+  .chart-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .chart-sub { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 12px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--color-text-secondary); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .insight { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; }
+  .insight-icon { font-size: 16px; margin-bottom: 8px; }
+  .insight-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .insight-text { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; padding: 0 1.25rem; }
+  .filter-btn { font-size: 12px; padding: 6px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; transition: all .15s; }
+  .filter-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+  .filter-btn:hover:not(.active) { background: var(--color-background-secondary); }
+
+  .matrix-wrap { overflow-x: auto; }
+  .heat-matrix { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .heat-matrix th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); padding: 6px 8px; text-align: left; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .heat-matrix td { padding: 8px; text-align: center; border-radius: 4px; font-weight: 500; }
+  .heat-matrix .row-label { text-align: left; font-size: 12px; color: var(--color-text-secondary); font-weight: 400; }
+
+  .flow-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .flow-table th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); padding: 6px 8px; text-align: left; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .flow-table td { padding: 7px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  .flow-table tr:last-child td { border-bottom: none; }
+  .pill { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 500; display: inline-block; }
+  .pill-green { background: var(--color-background-success); color: var(--color-text-success); }
+  .pill-amber { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .pill-red { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .pill-blue { background: var(--color-background-info); color: var(--color-text-info); }
+
+  .bar-horiz { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+  .bar-lbl { font-size: 12px; color: var(--color-text-secondary); width: 130px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; height: 20px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
+  .bar-val { font-size: 10px; font-weight: 500; color: #fff; }
+
+  .risk-list { display: flex; flex-direction: column; gap: 8px; }
+  .risk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); }
+  .risk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .risk-dot.high { background: var(--color-background-danger); border: 2px solid var(--color-text-danger); }
+  .risk-dot.med { background: var(--color-background-warning); border: 2px solid var(--color-text-warning); }
+  .risk-dot.low { background: var(--color-background-success); border: 2px solid var(--color-text-success); }
+  .risk-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+  .risk-desc { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.4; }
+
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0; }
+</style>
+
+<div class="dash">
+  <h2 class="sr-only">Dashboard ejecutivo de ventas y distribución — Café Chiapas. Muestra producción regional, demanda por estado, flujos de distribución, tiempos de transporte y riesgos operativos.</h2>
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Café Chiapas — Dashboard ejecutivo</h1>
+        <p>Análisis de producción, demanda y distribución óptima · Método Vogel</p>
+      </div>
+      <span class="badge">✓ Superávit 70.5%</span>
+    </div>
+  </div>
+
+  <!-- KPIs principales -->
+  <div class="section">
+    <div class="section-title">Métricas clave</div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Producción total</div>
+        <div class="kpi-value">250,100</div>
+        <div class="kpi-sub">unidades · 4 regiones</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Demanda total</div>
+        <div class="kpi-value">73,800</div>
+        <div class="kpi-sub">unidades · 4 estados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Superávit disponible</div>
+        <div class="kpi-value kpi-up">176,300</div>
+        <div class="kpi-sub kpi-up">↑ 70.5% sobre demanda</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Región líder</div>
+        <div class="kpi-value" style="font-size:14px; padding-top:4px;">Sierra Mariscal</div>
+        <div class="kpi-sub">37% de la producción</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Costo Vogel total</div>
+        <div class="kpi-value">4.6M</div>
+        <div class="kpi-sub">unidades·hora optimizadas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ruta más rápida</div>
+        <div class="kpi-value" style="font-size:15px; padding-top:4px;">Altos → Puebla</div>
+        <div class="kpi-sub kpi-up">11h promedio</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráficas principales -->
+  <div class="section">
+    <div class="section-title">Producción vs demanda</div>
+    <div class="charts-row">
+
+      <!-- Gráfica 1: Producción por región (barras) -->
+      <div class="chart-card">
+        <div class="chart-title">Producción por región</div>
+        <div class="chart-sub">Participación de cada región en el total producido</div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:#185FA5"></span>Sierra Mariscal 37%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Soconusco 30%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#BA7517"></span>Altos 21%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#993556"></span>Tapachula 12%</span>
+        </div>
+        <div style="position:relative;height:200px;">
+          <canvas id="prodChart" role="img" aria-label="Barras de producción por región. Sierra Mariscal 92537, Soconusco 75030, Altos Tsotsil-Tseltal 52521, Tapachula 30012.">Producción: Sierra Mariscal 92537, Soconusco 75030, Altos 52521, Tapachula 30012.</canvas>
+        </div>
+      </div>
+
+      <!-- Gráfica 2: Demanda por estado (dona) -->
+      <div class="chart-card">
+        <div class="chart-title">Demanda por estado</div>
+        <div class="chart-sub">Distribución de la demanda entre mercados destino</div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:#3B6D11"></span>Puebla 33%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#185FA5"></span>CDMX 25%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#BA7517"></span>Jalisco 22%</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#993556"></span>Nuevo León 20%</span>
+        </div>
+        <div style="position:relative;height:200px;">
+          <canvas id="demandaChart" role="img" aria-label="Dona de demanda por estado. Puebla 24354, CDMX 18450, Jalisco 16236, Nuevo León 14760.">Demanda: Puebla 33%, CDMX 25%, Jalisco 22%, Nuevo León 20%.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfica 3: Producción vs demanda comparativa -->
+  <div class="section">
+    <div class="section-title">Análisis de balance</div>
+    <div class="charts-row">
+      <div class="chart-card full">
+        <div class="chart-title">Producción total vs demanda total vs enviado (Vogel)</div>
+        <div class="chart-sub">Comparación entre capacidad productiva, demanda real y flujo optimizado asignado a cada destino</div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:#185FA5"></span>Producción disponible</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Demanda declarada</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#EF9F27; border: 2px dashed #BA7517;"></span>Enviado (Vogel)</span>
+        </div>
+        <div style="position:relative;height:220px;">
+          <canvas id="balanceChart" role="img" aria-label="Gráfica comparativa de producción, demanda y envío por destino.">Comparación por estado: producción disponible, demanda y flujo Vogel.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfica 4: Tiempos de transporte heatmap + barras horizontales -->
+  <div class="section">
+    <div class="section-title">Logística y tiempos de transporte</div>
+    <div class="charts-row">
+
+      <div class="chart-card">
+        <div class="chart-title">Mapa de calor — tiempos por ruta (horas)</div>
+        <div class="chart-sub">Menor valor = ruta más eficiente. Rutas críticas en rojo.</div>
+        <div class="matrix-wrap" style="margin-top:4px;">
+          <table class="heat-matrix" id="heatTable">
+            <thead><tr>
+              <th></th>
+              <th>CDMX</th><th>Jalisco</th><th>Nuevo León</th><th>Puebla</th>
+            </tr></thead>
+            <tbody id="heatBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;color:var(--color-text-tertiary);">
+          <span style="background:#1D9E75;width:12px;height:8px;border-radius:2px;display:inline-block;"></span> Óptimo
+          <span style="background:#EF9F27;width:12px;height:8px;border-radius:2px;display:inline-block;margin-left:6px;"></span> Moderado
+          <span style="background:#E24B4A;width:12px;height:8px;border-radius:2px;display:inline-block;margin-left:6px;"></span> Alto costo
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">Tiempo promedio al destino (horas)</div>
+        <div class="chart-sub">Promedio de las 4 regiones de origen hacia cada estado</div>
+        <div class="bar-horiz" id="avgTimeBar" style="margin-top: 8px;"></div>
+        <div style="height:16px;"></div>
+        <div class="chart-title" style="margin-top:4px;">Tiempo mínimo disponible (horas)</div>
+        <div class="chart-sub">La ruta más corta existente hacia cada destino</div>
+        <div class="bar-horiz" id="minTimeBar" style="margin-top: 8px;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Gráfica 5: Flujo de distribución Vogel -->
+  <div class="section">
+    <div class="section-title">Distribución óptima — método Vogel</div>
+    <div class="charts-row">
+
+      <div class="chart-card">
+        <div class="chart-title">Flujo de envíos por ruta</div>
+        <div class="chart-sub">Cantidad asignada (unidades) en cada ruta de la solución óptima</div>
+        <div style="position:relative;height:220px;">
+          <canvas id="vogChart" role="img" aria-label="Barras horizontales de flujo Vogel por ruta origen-destino.">Flujo por ruta: Soconusco→Jalisco 60000, Sierra→Puebla 52567, Sierra→Nuevo León 39970, Altos→CDMX 39988, Altos→Puebla 12533, Tapachula→CDMX 30012, Soconusco→Nuevo León 15030.</canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">Detalle de rutas asignadas</div>
+        <div class="chart-sub">7 rutas activas en la solución Vogel optimizada</div>
+        <table class="flow-table">
+          <thead><tr>
+            <th>Origen</th><th>Destino</th><th>Unidades</th><th>Hrs</th><th>Eficiencia</th>
+          </tr></thead>
+          <tbody id="flowTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfica 6: Cobertura de demanda + envíos por destino -->
+  <div class="section">
+    <div class="section-title">Cobertura de demanda</div>
+    <div class="charts-row">
+      <div class="chart-card full">
+        <div class="chart-title">Demanda vs total enviado por estado</div>
+        <div class="chart-sub">El total enviado supera ampliamente la demanda declarada — oportunidad de expandir mercados o reducir sobre-envío.</div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:#378ADD"></span>Demanda real</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#639922; border:2px dashed #3B6D11;"></span>Total enviado (Vogel)</span>
+        </div>
+        <div style="position:relative;height:200px;">
+          <canvas id="cobChart" role="img" aria-label="Comparativa demanda vs enviado por estado. Todos los estados reciben mucho más de lo demandado.">Todos los estados: enviado supera entre 2.7x y 3.8x la demanda.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfica 7: Participación de producción por región (radar visual) -->
+  <div class="section">
+    <div class="section-title">Concentración y riesgo</div>
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">Distribución de producción por región</div>
+        <div class="chart-sub">Alta concentración en Sierra Mariscal — riesgo de dependencia</div>
+        <div style="position:relative;height:220px;">
+          <canvas id="pieChart" role="img" aria-label="Pastel de producción: Sierra Mariscal 37%, Soconusco 30%, Altos 21%, Tapachula 12%.">Sierra Mariscal 37%, Soconusco 30%, Altos 21%, Tapachula 12%.</canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">Índice de riesgo operativo</div>
+        <div class="chart-sub">Evaluación por dimensión estratégica</div>
+        <div class="risk-list" id="riskList" style="margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusiones accionables -->
+  <div class="section">
+    <div class="section-title">Conclusiones y acciones recomendadas</div>
+    <div class="insight-grid">
+      <div class="insight">
+        <div class="insight-icon"><i class="ti ti-trending-up" style="color:var(--color-text-success);font-size:18px;" aria-hidden="true"></i></div>
+        <div class="insight-title">Expandir mercados destino</div>
+        <div class="insight-text">Con 176,300 unidades de superávit (70.5%), hay capacidad para abrir 2–3 estados adicionales sin inversión en producción.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><i class="ti ti-map-pin" style="color:var(--color-text-info);font-size:18px;" aria-hidden="true"></i></div>
+        <div class="insight-title">Priorizar ruta Altos → Puebla</div>
+        <div class="insight-text">La ruta más corta del sistema (11h). Aumentar frecuencia de envíos reduciría costo Vogel y tiempo de entrega.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><i class="ti ti-alert-triangle" style="color:var(--color-text-warning);font-size:18px;" aria-hidden="true"></i></div>
+        <div class="insight-title">Diversificar producción</div>
+        <div class="insight-text">Sierra Mariscal representa el 37% de la producción. Un problema en esa región afectaría gravemente el suministro total.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><i class="ti ti-clock" style="color:var(--color-text-danger);font-size:18px;" aria-hidden="true"></i></div>
+        <div class="insight-title">Atender Nuevo León</div>
+        <div class="insight-text">Destino más lejano (28–30h desde cualquier origen). Evaluar bodega intermedia para reducir el costo logístico.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><i class="ti ti-building-store" style="color:var(--color-text-primary);font-size:18px;" aria-hidden="true"></i></div>
+        <div class="insight-title">Revisar demanda declarada</div>
+        <div class="insight-text">El enviado supera entre 2.7x y 3.8x la demanda. La diferencia sugiere que hay mercado latente no capturado en las métricas actuales.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><i class="ti ti-chart-arrows" style="color:var(--color-text-success);font-size:18px;" aria-hidden="true"></i></div>
+        <div class="insight-title">Tapachula: potencial subutilizado</div>
+        <div class="insight-text">Con solo 12% de la producción total y rutas hacia CDMX (17h), incrementar capacidad productiva generaría ROI rápido.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+const textColor = isDark ? '#c2c0b6' : '#3d3d3a';
+const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+const COLORES = {
+  azul: '#185FA5', verde: '#1D9E75', ambar: '#BA7517',
+  rosa: '#993556', gris: '#888780', claro_azul: '#B5D4F4',
+  claro_verde: '#9FE1CB', claro_ambar: '#FAC775',
+  claro_rosa: '#F4C0D1', verde2: '#3B6D11'
+};
+
+const regiones = ['Soconusco','Sierra Mariscal','Altos Tsotsil-Tseltal','Tapachula'];
+const produccion = [75030, 92537, 52521, 30012];
+const estados = ['CDMX','Jalisco','Nuevo León','Puebla'];
+const demanda = [18450, 16236, 14760, 24354];
+
+const tiempos = {
+  'Soconusco':             [16,20,28,14],
+  'Sierra Mariscal':       [15,21,29,13],
+  'Altos Tsotsil-Tseltal': [13,19,27,11],
+  'Tapachula':             [17,22,30,15]
+};
+
+const distribucion = [
+  {origen:'Soconusco',destino:'Jalisco',cantidad:60000},
+  {origen:'Soconusco',destino:'Nuevo León',cantidad:15030},
+  {origen:'Sierra Mariscal',destino:'Nuevo León',cantidad:39970},
+  {origen:'Sierra Mariscal',destino:'Puebla',cantidad:52567},
+  {origen:'Altos Tsotsil-Tseltal',destino:'CDMX',cantidad:39988},
+  {origen:'Altos Tsotsil-Tseltal',destino:'Puebla',cantidad:12533},
+  {origen:'Tapachula',destino:'CDMX',cantidad:30012}
+];
+
+const defaultOpts = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{ legend:{display:false} }
+};
+
+function tickColor(){ return { color: textColor }; }
+
+// Gráfica 1: Producción por región
+new Chart(document.getElementById('prodChart'), {
+  type:'bar',
+  data:{
+    labels: regiones.map(r => r.length > 12 ? r.replace('Tsotsil-Tseltal','T-T') : r),
+    datasets:[{
+      data: produccion,
+      backgroundColor: [COLORES.verde, COLORES.azul, COLORES.ambar, COLORES.rosa],
+      borderRadius: 6, borderSkipped: false
+    }]
+  },
+  options:{...defaultOpts, scales:{
+    x:{ grid:{color:gridColor}, ticks:{color:textColor, font:{size:10}} },
+    y:{ grid:{color:gridColor}, ticks:{color:textColor, font:{size:10}, callback:v=>(v/1000)+'k'} }
+  }}
+});
+
+// Gráfica 2: Demanda por estado (dona)
+new Chart(document.getElementById('demandaChart'), {
+  type:'doughnut',
+  data:{
+    labels: estados,
+    datasets:[{
+      data: demanda,
+      backgroundColor: [COLORES.azul, COLORES.ambar, COLORES.rosa, COLORES.verde2],
+      borderWidth: 2,
+      borderColor: isDark ? '#1e1e1c' : '#ffffff'
+    }]
+  },
+  options:{...defaultOpts, cutout:'62%', plugins:{legend:{display:false}}}
+});
+
+// Gráfica 3: Balance (producción disponible proporcional, demanda, enviado)
+const enviado = {'CDMX':70000,'Jalisco':60000,'Nuevo León':55000,'Puebla':65100};
+const prodPorEstado = {'CDMX':70519,'Jalisco':75030,'Nuevo León':55000,'Puebla':65100};
+new Chart(document.getElementById('balanceChart'), {
+  type:'bar',
+  data:{
+    labels: estados,
+    datasets:[
+      { label:'Producción disponible', data: estados.map(e=>prodPorEstado[e]), backgroundColor:COLORES.azul, borderRadius:4, borderSkipped:false, barPercentage:0.7, categoryPercentage:0.8 },
+      { label:'Demanda real', data: demanda, backgroundColor:COLORES.verde, borderRadius:4, borderSkipped:false, barPercentage:0.7, categoryPercentage:0.8 },
+      { label:'Enviado (Vogel)', data: estados.map(e=>enviado[e]), backgroundColor:COLORES.ambar, borderRadius:4, borderSkipped:false, barPercentage:0.7, categoryPercentage:0.8 }
+    ]
+  },
+  options:{...defaultOpts, scales:{
+    x:{ grid:{color:gridColor}, ticks:{color:textColor,font:{size:11}} },
+    y:{ grid:{color:gridColor}, ticks:{color:textColor,font:{size:10},callback:v=>(v/1000)+'k'} }
+  }, plugins:{legend:{display:false}}}
+});
+
+// Heatmap de tiempos
+const heatBody = document.getElementById('heatBody');
+const allVals = Object.values(tiempos).flat();
+const minV = Math.min(...allVals), maxV = Math.max(...allVals);
+function heatColor(v){
+  const t = (v - minV) / (maxV - minV);
+  if(t < 0.35) return {bg:'#1D9E75', txt:'#04342C'};
+  if(t < 0.65) return {bg:'#EF9F27', txt:'#412402'};
+  return {bg:'#E24B4A', txt:'#501313'};
+}
+regiones.forEach(r => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="row-label">${r.replace('Tsotsil-Tseltal','T-T')}</td>`;
+  tiempos[r].forEach(v => {
+    const c = heatColor(v);
+    tr.innerHTML += `<td style="background:${c.bg};color:${c.txt};border-radius:6px;font-size:12px;font-weight:500;padding:8px 6px;">${v}h</td>`;
+  });
+  heatBody.appendChild(tr);
+});
+
+// Barras horizontales tiempos promedio
+const avgTimes = estados.map((_,i) => Math.round(regiones.map(r=>tiempos[r][i]).reduce((a,b)=>a+b,0)/4*10)/10);
+const minTimes = estados.map((_,i) => Math.min(...regiones.map(r=>tiempos[r][i])));
+const maxAvg = Math.max(...avgTimes);
+const colors = [COLORES.azul, COLORES.ambar, COLORES.rosa, COLORES.verde2];
+
+const avgBar = document.getElementById('avgTimeBar');
+estados.forEach((e,i)=>{
+  const pct = Math.round(avgTimes[i]/maxAvg*100);
+  avgBar.innerHTML += `<div class="bar-row">
+    <span class="bar-lbl">${e}</span>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${pct}%;background:${colors[i]};">
+        <span class="bar-val">${avgTimes[i]}h</span>
+      </div>
+    </div>
+  </div>`;
+});
+
+const minBar = document.getElementById('minTimeBar');
+const maxMin = Math.max(...minTimes);
+estados.forEach((e,i)=>{
+  const pct = Math.round(minTimes[i]/maxMin*100);
+  minBar.innerHTML += `<div class="bar-row">
+    <span class="bar-lbl">${e}</span>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${pct}%;background:${colors[i]};">
+        <span class="bar-val">${minTimes[i]}h</span>
+      </div>
+    </div>
+  </div>`;
+});
+
+// Gráfica 5: Flujo Vogel (barras horizontales chart)
+const tiemposMap = {
+  'Soconusco-Jalisco':60000,'Soconusco-Nuevo León':28,
+  'Sierra Mariscal-Nuevo León':29,'Sierra Mariscal-Puebla':13,
+  'Altos Tsotsil-Tseltal-CDMX':13,'Altos Tsotsil-Tseltal-Puebla':11,'Tapachula-CDMX':17
+};
+const vogLabels = distribucion.map(d=>`${d.origen.replace('Tsotsil-Tseltal','Altos')} → ${d.destino}`);
+new Chart(document.getElementById('vogChart'), {
+  type:'bar',
+  data:{
+    labels: vogLabels.map(l=>l.length>20?l.slice(0,20)+'…':l),
+    datasets:[{
+      data: distribucion.map(d=>d.cantidad),
+      backgroundColor: [COLORES.verde,COLORES.ambar,COLORES.ambar,COLORES.azul,COLORES.rosa,COLORES.azul,COLORES.rosa],
+      borderRadius: 4, borderSkipped: false
+    }]
+  },
+  options:{...defaultOpts, indexAxis:'y', scales:{
+    x:{grid:{color:gridColor}, ticks:{color:textColor,font:{size:10},callback:v=>(v/1000)+'k'}},
+    y:{grid:{color:gridColor}, ticks:{color:textColor,font:{size:10}}}
+  }}
+});
+
+// Tabla de flujos
+const hrsMap = {
+  'Soconusco-Jalisco':20,'Soconusco-Nuevo León':28,
+  'Sierra Mariscal-Nuevo León':29,'Sierra Mariscal-Puebla':13,
+  'Altos Tsotsil-Tseltal-CDMX':13,'Altos Tsotsil-Tseltal-Puebla':11,'Tapachula-CDMX':17
+};
+const flowTable = document.getElementById('flowTable');
+distribucion.forEach(d=>{
+  const key = `${d.origen}-${d.destino}`;
+  const hrs = hrsMap[key] || '—';
+  let efic='', cls='';
+  if(hrs<=14){efic='Óptima';cls='pill-green';}
+  else if(hrs<=21){efic='Buena';cls='pill-blue';}
+  else if(hrs<=27){efic='Moderada';cls='pill-amber';}
+  else{efic='Alta';cls='pill-red';}
+  flowTable.innerHTML += `<tr>
+    <td style="color:var(--color-text-secondary);font-size:11px;">${d.origen.replace('Tsotsil-Tseltal','T-T')}</td>
+    <td style="font-weight:500;">${d.destino}</td>
+    <td style="font-weight:500;">${d.cantidad.toLocaleString()}</td>
+    <td>${hrs}h</td>
+    <td><span class="pill ${cls}">${efic}</span></td>
+  </tr>`;
+});
+
+// Gráfica cobertura
+new Chart(document.getElementById('cobChart'), {
+  type:'bar',
+  data:{
+    labels: estados,
+    datasets:[
+      { label:'Demanda', data:demanda, backgroundColor:COLORES.azul, borderRadius:4, borderSkipped:false, barPercentage:0.6 },
+      { label:'Enviado', data:estados.map(e=>({CDMX:70000,Jalisco:60000,'Nuevo León':55000,Puebla:65100}[e])), backgroundColor:COLORES.verde2, borderRadius:4, borderSkipped:false, barPercentage:0.6 }
+    ]
+  },
+  options:{...defaultOpts, scales:{
+    x:{grid:{color:gridColor},ticks:{color:textColor,font:{size:11}}},
+    y:{grid:{color:gridColor},ticks:{color:textColor,font:{size:10},callback:v=>(v/1000)+'k'}}
+  }}
+});
+
+// Pie producción
+new Chart(document.getElementById('pieChart'), {
+  type:'pie',
+  data:{
+    labels: regiones,
+    datasets:[{
+      data: produccion,
+      backgroundColor:[COLORES.verde,COLORES.azul,COLORES.ambar,COLORES.rosa],
+      borderWidth:2,
+      borderColor: isDark?'#1e1e1c':'#ffffff'
+    }]
+  },
+  options:{...defaultOpts}
+});
+
+// Lista de riesgos
+const riesgos = [
+  {nivel:'high',titulo:'Dependencia en Sierra Mariscal',desc:'37% de la producción concentrada. Interrupción = impacto sistémico.'},
+  {nivel:'high',titulo:'Nuevo León: máximo tiempo de entrega',desc:'30h desde Tapachula. Costo logístico más alto del sistema.'},
+  {nivel:'med',titulo:'Superávit no comercializado',desc:'176k unidades sin destino asignado. Riesgo de sobre-producción.'},
+  {nivel:'med',titulo:'Tapachula: capacidad subutilizada',desc:'Solo el 12% del total. Potencial de escalamiento sin explotar.'},
+  {nivel:'low',titulo:'Rutas de Altos a Puebla: ventaja competitiva',desc:'11h — la ruta más eficiente. Consolidarla como prioridad logística.'}
+];
+const riskList = document.getElementById('riskList');
+riesgos.forEach(r=>{
+  riskList.innerHTML += `<div class="risk-item">
+    <div class="risk-dot ${r.nivel}"></div>
+    <div>
+      <div class="risk-title">${r.titulo}</div>
+      <div class="risk-desc">${r.desc}</div>
+    </div>
+  </div>`;
+});
+</script>
